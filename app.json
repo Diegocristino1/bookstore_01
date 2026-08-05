@@ -1,0 +1,37 @@
+{
+  "name": "Bookstore API",
+  "description": "Bookstore API with JWT authentication and PostgreSQL",
+  "repository": "https://github.com/your-org/bookstore-api",
+  "keywords": ["fastapi", "postgresql", "jwt", "bookstore"],
+  "env": {
+    "SECRET_KEY": {
+      "description": "Secret key for JWT token signing",
+      "generator": "secret"
+    },
+    "DATABASE_URL": {
+      "description": "Provided automatically by Heroku Postgres addon"
+    },
+    "DEBUG": {
+      "description": "Enable debug mode",
+      "value": "false"
+    },
+    "DATABASE_SSL_REQUIRE": {
+      "description": "Force sslmode=require on PostgreSQL connections",
+      "value": "true"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "addons": [
+    "heroku-postgresql:essential-0"
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ]
+}
