@@ -11,7 +11,9 @@ from app.routers.product import router as product_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)
+    settings = get_settings()
+    if settings.auto_create_tables:
+        Base.metadata.create_all(bind=engine)
     yield
 
 

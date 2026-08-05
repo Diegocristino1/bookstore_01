@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 30
     database_url: str = "postgresql://bookstore:bookstore@db:5432/bookstore"
     database_ssl_require: bool = False
+    auto_create_tables: bool = True
 
     @property
     def sync_database_url(self) -> str:
@@ -21,8 +22,12 @@ class Settings(BaseSettings):
         if url.startswith("postgres://"):
             url = url.replace("postgres://", "postgresql://", 1)
 
-        # Heroku Postgres connections should use SSL in production dynos.
-        if (self.database_ssl_require or os.getenv("DYNO")) and "sslmode=" not in url:
+        # Cloud Postgres providers typically require SSL in managed runtimes.
+        if (
+            self.database_ssl_require
+            or os.getenv("DYNO")
+            or os.getenv("VERCEL")
+        ) and "sslmode=" not in url:
             separator = "&" if "?" in url else "?"
             url = f"{url}{separator}sslmode=require"
 

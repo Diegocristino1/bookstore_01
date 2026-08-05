@@ -1,6 +1,6 @@
 # Bookstore API
 
-API REST com FastAPI, autenticação JWT, PostgreSQL, Docker e deploy no Heroku.
+API REST com FastAPI, autenticação JWT, PostgreSQL, Docker e deploy em nuvem.
 
 ## Requisitos
 
@@ -59,3 +59,24 @@ git push heroku main
 
 O Heroku executa migrations no release phase (Procfile) antes de subir o web dyno.
 Quando estiver em dyno Heroku (ou com `DATABASE_SSL_REQUIRE=true`), a conexao PostgreSQL usa `sslmode=require` automaticamente.
+
+## Deploy na Vercel
+
+Arquivos usados para Vercel:
+
+- `vercel.json`
+- `api/index.py`
+- `requirements.txt`
+
+No projeto da Vercel, configure estas variaveis de ambiente:
+
+- `DATABASE_URL` (URL do Postgres)
+- `SECRET_KEY` (chave forte para JWT)
+- `DEBUG=false`
+- `DATABASE_SSL_REQUIRE=true`
+- `AUTO_CREATE_TABLES=false`
+
+Observacoes:
+
+- Em ambiente serverless, use migrations via CI/CD antes do deploy (nao criar tabelas no startup).
+- O roteamento da Vercel envia todas as rotas para a app FastAPI por meio de `api/index.py`.
