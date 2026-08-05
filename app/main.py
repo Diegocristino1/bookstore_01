@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+import logging
 
 from fastapi import FastAPI
 
@@ -8,12 +9,18 @@ from app.database import Base, engine
 from app.routers.health import router as health_router
 from app.routers.product import router as product_router
 
+logger = logging.getLogger(__name__)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = get_settings()
     if settings.auto_create_tables:
-        Base.metadata.create_all(bind=engine)
+        try:
+            Base.metadata.create_all(bind=engine)
+        except Exception:
+            # In serverless deployments, schema management should run outside app startup.
+            logger.exception("Automatic table creation failed during startup")
     yield
 
 

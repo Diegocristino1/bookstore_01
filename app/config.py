@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 30
     database_url: str = "postgresql://bookstore:bookstore@db:5432/bookstore"
     database_ssl_require: bool = False
-    auto_create_tables: bool = True
+    auto_create_tables: bool = False
 
     @property
     def sync_database_url(self) -> str:
